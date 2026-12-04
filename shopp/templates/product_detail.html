@@ -1,0 +1,99 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — BLUSHÉ BEAUTY</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="simple-header">
+    <a href="/" class="logo">
+        BLUSHÉ
+        <span>BEAUTY STORE</span>
+    </a>
+    <a href="{% url 'cart' %}" class="cart-link">♡ Корзина</a>
+</header>
+
+<main class="detail-page">
+
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> /
+        <a href="{% url 'category_detail' product.category.id %}">
+            {{ product.category.name }}
+        </a> /
+        {{ product.name }}
+    </div>
+
+    <div class="detail-container">
+
+        <div class="detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="image-placeholder">BLUSHÉ BEAUTY</div>
+            {% endif %}
+        </div>
+
+        <div class="detail-info">
+
+            <span class="section-subtitle">BLUSHÉ BEAUTY COLLECTION</span>
+
+            <p class="detail-brand">{{ product.brand }}</p>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="detail-price">
+                <span class="current-price">
+                    {{ product.price }} ₸
+                </span>
+
+                {% if product.old_price %}
+                    <span class="old-price">
+                        {{ product.old_price }} ₸
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="detail-description">
+                <h3>Описание товара</h3>
+                <p>{{ product.description }}</p>
+            </div>
+
+            {% if product.is_available %}
+
+                <p class="availability">♡ Есть в наличии</p>
+
+                <a href="{% url 'add_to_cart' product.id %}"
+                   class="add-cart-button">
+                    ДОБАВИТЬ В КОРЗИНУ
+                </a>
+
+            {% else %}
+
+                <p class="unavailable">Нет в наличии</p>
+
+            {% endif %}
+
+            <a href="{% url 'category_detail' product.category.id %}"
+               class="back-link">
+                ← Вернуться в каталог
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-logo">BLUSHÉ</div>
+    <p>BEAUTY STORE · YOUR BEAUTY, YOUR RULES</p>
+</footer>
+
+</body>
+</html>

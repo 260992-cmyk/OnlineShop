@@ -1,0 +1,30 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ оформлен | BLUSHÉ BEAUTY</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="simple-header">
+    <a href="{% url 'home' %}" class="logo">BLUSHÉ BEAUTY</a>
+</header>
+
+<main class="catalog-page empty-cart">
+    <h1>Спасибо за заказ! 🎀</h1>
+    <p>Твой заказ успешно оформлен.</p>
+    <h2>Номер заказа: №{{ order.id }}</h2>
+    <p>Мы получили твои данные и заказ.</p>
+
+    <a href="{% url 'home' %}" class="add-cart-button">
+        Вернуться в магазин
+    </a>
+</main>
+
+</body>
+</html>

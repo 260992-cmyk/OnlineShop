@@ -1,0 +1,179 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category.name }} — BLUSHÉ BEAUTY</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="simple-header">
+    <a href="/" class="logo">
+        BLUSHÉ
+        <span>BEAUTY STORE</span>
+    </a>
+    <a href="{% url 'cart' %}" class="cart-link">♡ Корзина</a>
+</header>
+
+<main class="catalog-page">
+
+    <div class="breadcrumbs">
+        <a href="/">Главная</a>
+
+        {% if category.parent %}
+            /
+            <a href="{% url 'category_detail' category.parent.id %}">
+                {{ category.parent.name }}
+            </a>
+        {% endif %}
+
+        / {{ category.name }}
+    </div>
+
+    <div class="catalog-heading">
+        <span class="section-subtitle">EXPLORE BEAUTY</span>
+        <h1>{{ category.name }}</h1>
+
+        {% if subcategories %}
+            <p>Выбери интересующую тебя категорию ♡</p>
+        {% else %}
+            <p>Выбери свою любимую косметику ♡</p>
+        {% endif %}
+    </div>
+
+
+    {% if subcategories %}
+
+        <div class="product-grid">
+
+            {% for subcategory in subcategories %}
+
+                <article class="product-card">
+
+                    <a href="{% url 'category_detail' subcategory.id %}">
+
+                        <div class="product-image">
+
+                            {% if subcategory.image %}
+                                <img
+                                    src="{{ subcategory.image.url }}"
+                                    alt="{{ subcategory.name }}"
+                                >
+                            {% else %}
+                                <div class="image-placeholder">
+                                    BLUSHÉ
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <h3>{{ subcategory.name }}</h3>
+
+                        <a
+                            href="{% url 'category_detail' subcategory.id %}"
+                            class="product-button"
+                        >
+                            Смотреть
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <article class="product-card">
+
+                    <a href="{% url 'product_detail' product.id %}">
+
+                        <div class="product-image">
+
+                            {% if product.image %}
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                >
+                            {% else %}
+                                <div class="image-placeholder">
+                                    BLUSHÉ
+                                </div>
+                            {% endif %}
+
+                            {% if product.old_price %}
+                                <span class="discount">SALE</span>
+                            {% endif %}
+
+                        </div>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <span class="product-brand">
+                            {{ product.brand }}
+                        </span>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <div class="product-prices">
+
+                            <span class="current-price">
+                                {{ product.price }} ₸
+                            </span>
+
+                            {% if product.old_price %}
+                                <span class="old-price">
+                                    {{ product.old_price }} ₸
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                        <a
+                            href="{% url 'product_detail' product.id %}"
+                            class="product-button"
+                        >
+                            Подробнее
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    В этой категории пока нет товаров ♡
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    <div class="footer-logo">BLUSHÉ</div>
+    <p>BEAUTY STORE</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина | BLUSHÉ BEAUTY</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="simple-header">
+    <a href="{% url 'home' %}" class="logo">BLUSHÉ BEAUTY</a>
+    <a href="{% url 'home' %}">← Продолжить покупки</a>
+</header>
+
+<main class="catalog-page">
+    <h1>Моя корзина</h1>
+
+    {% if products %}
+        <div class="cart-items">
+
+            {% for item in products %}
+                <div class="cart-item">
+
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}"
+                             alt="{{ item.product.name }}"
+                             class="cart-image">
+                    {% endif %}
+
+                    <div class="cart-info">
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p>Цена: {{ item.product.price }} ₸</p>
+                        <p>Количество: {{ item.quantity }}</p>
+                        <p>Сумма: {{ item.item_total }} ₸</p>
+
+                        <a href="{% url 'remove_from_cart' item.product.id %}">
+                            Удалить
+                        </a>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-total">
+            <h2>Итого: {{ total }} ₸</h2>
+            <a href="{% url 'checkout' %}" class="add-cart-button">
+                Оформить заказ
+            </a>
+        </div>
+
+    {% else %}
+        <div class="empty-cart">
+            <h2>Твоя корзина пока пуста</h2>
+            <p>Добавь любимые косметические средства!</p>
+            <a href="{% url 'home' %}" class="add-cart-button">
+                Перейти к покупкам
+            </a>
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

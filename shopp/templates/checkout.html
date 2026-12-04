@@ -1,0 +1,54 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа | BLUSHÉ BEAUTY</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="simple-header">
+    <a href="{% url 'home' %}" class="logo">BLUSHÉ BEAUTY</a>
+    <a href="{% url 'cart' %}">← Назад в корзину</a>
+</header>
+
+<main class="catalog-page">
+    <h1>Оформление заказа</h1>
+    <p>Заполни данные для доставки косметики.</p>
+
+    {% if error %}
+        <p style="color: #c0395b;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" class="checkout-form">
+        {% csrf_token %}
+
+        <label>Имя и фамилия *</label>
+        <input type="text" name="customer_name"
+               placeholder="Например, Анна Иванова" required>
+
+        <label>Номер телефона *</label>
+        <input type="tel" name="phone"
+               placeholder="+998 90 123 45 67" required>
+
+        <label>Адрес доставки *</label>
+        <textarea name="address"
+                  placeholder="Город, улица, дом, квартира"
+                  required></textarea>
+
+        <label>Комментарий к заказу</label>
+        <textarea name="comment"
+                  placeholder="Дополнительная информация"></textarea>
+
+        <button type="submit" class="add-cart-button">
+            Подтвердить заказ
+        </button>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUSHÉ BEAUTY — магазин косметики</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="top-bar">
+        Бесплатная доставка при заказе от 20 000 ₸
+    </div>
+
+    <div class="header-main">
+        <a href="/" class="logo">
+            BLUSHÉ
+            <span>BEAUTY STORE</span>
+        </a>
+
+        <form class="search" action="{% url 'search' %}" method="GET">
+            <input type="text" name="q" placeholder="Найти косметику или бренд...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <div class="header-actions">
+            <a href="{% url 'cart' %}" class="cart-link">
+                ♡ <span>Корзина</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="#categories">Каталог</a>
+        <a href="#bestsellers">Бестселлеры</a>
+        <a href="#new">Новинки</a>
+        <a href="#about">О магазине</a>
+        <a href="#sale" class="sale-link">SALE</a>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- ГЛАВНЫЙ БАННЕР -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">YOUR BEAUTY DESTINATION</span>
+
+            <h1>
+                Твоя красота.<br>
+                Твои правила.
+            </h1>
+
+            <p>
+                Открой мир любимой косметики.
+                Найди продукты, которые подчеркнут твою индивидуальность.
+            </p>
+
+            <a href="#categories" class="hero-button">
+                Перейти в каталог →
+            </a>
+        </div>
+
+        <div class="hero-decoration">
+            <span>BEAUTY</span>
+            <span>IS AN ART</span>
+        </div>
+    </section>
+
+
+    <!-- КАТЕГОРИИ -->
+
+    <section class="categories section" id="categories">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-subtitle">FIND YOUR FAVORITES</span>
+                <h2>Категории косметики</h2>
+            </div>
+            <span class="section-note">Всё для твоей красоты ♡</span>
+        </div>
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+            <a href="{% url 'category_detail' category.id %}"
+               class="category-card">
+
+                <div class="category-image">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    {% else %}
+                        <div class="image-placeholder">BEAUTY ♡</div>
+                    {% endif %}
+                </div>
+
+                <h3>{{ category.name }}</h3>
+                <span class="category-arrow">Посмотреть →</span>
+
+            </a>
+
+            {% empty %}
+
+            <p class="empty-message">
+                Скоро здесь появятся наши категории косметики ♡
+            </p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+
+    <section class="products section" id="bestsellers">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-subtitle">MOST LOVED</span>
+                <h2>Популярные товары</h2>
+            </div>
+            <span class="section-note">Выбор наших покупателей</span>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <article class="product-card">
+
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="image-placeholder">BLUSHÉ</div>
+                    {% endif %}
+
+                    {% if product.old_price %}
+                        <span class="discount">SALE</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <span class="product-brand">{{ product.brand }}</span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <div class="product-prices">
+                        <span class="current-price">{{ product.price }} ₸</span>
+
+                        {% if product.old_price %}
+                            <span class="old-price">{{ product.old_price }} ₸</span>
+                        {% endif %}
+                    </div>
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="product-button">
+                        Подробнее
+                    </a>
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p class="empty-message">
+                Скоро здесь появятся наши любимые продукты ♡
+            </p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <!-- О МАГАЗИНЕ -->
+
+    <section class="about-section" id="about">
+        <span class="section-subtitle">WELCOME TO BLUSHÉ</span>
+        <h2>Красота начинается с любви к себе</h2>
+        <p>
+            BLUSHÉ BEAUTY — пространство любимой косметики,
+            вдохновения и маленьких beauty-радостей.
+        </p>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="footer-logo">BLUSHÉ</div>
+    <p>BEAUTY STORE · YOUR BEAUTY, YOUR RULES</p>
+    <span>© 2026 BLUSHÉ BEAUTY. Все права защищены.</span>
+</footer>
+
+</body>
+</html>
